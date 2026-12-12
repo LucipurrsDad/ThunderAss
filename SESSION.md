@@ -110,3 +110,11 @@ owner is its only collaborator, and GitHub reports no child forks, stars,
 subscribers, issues, pull requests, or releases. GitHub's permanent
 **Leave fork network** action requires a signed-in owner and is permanent. The installed
 application and mail profile were not modified.
+
+**Local branded launcher:** The existing test session was still using the
+pre-brand binary, which KDE reported as “Mozilla Thunderbird.” Installed
+`~/.local/opt/thunderass-8e4ff6c` alongside it and redirected the existing KDE
+launcher command to that build with the same test profile. A disposable
+launch from the installed path advertised **ThunderAss** in both tray title
+and tooltip with the Cape Mail icon. The owner's running instance was left
+open; tray Quit followed by a launch loads the new binary.
