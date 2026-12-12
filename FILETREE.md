@@ -7,6 +7,7 @@ thunderbird-ass/
 ├── README.md                                  Fork usage and upstream build links
 ├── SESSION.md                                 Build checkpoint and validation pending
 ├── FILETREE.md                                Map of fork changes
+├── dist-local/                                Locally built packages (not tracked)
 └── mail/
     ├── app/profile/all-thunderbird.js         Linux minimize-on-close default
     └── base/
