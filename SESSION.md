@@ -59,6 +59,10 @@ buffers aligned all 15 simulated inputs. The owner still reproduced the large
 offset after tray restoration with that workaround, so the app-local override
 was removed for the next launch. KDE remains at 175%.
 
-**Resume:** Compare input alignment before and after native tray activation on
-the affected desktop. Check whether resizing the affected window realigns
-rendering and input before changing the tray or Wayland widget code.
+**Tray resize refresh:** The owner confirmed that resizing the window
+immediately fixes the hit targets after tray activation. A source change now
+refreshes a regular Wayland window through a 2 CSS-pixel resize after remapping
+and restores its original size. At the live desktop's 175% setting, a disposable
+profile reported `980 → 982 → 980` with unchanged height and unchanged
+maximized state and size. The old build emitted no resize. The actual offset
+still needs owner confirmation after this update.

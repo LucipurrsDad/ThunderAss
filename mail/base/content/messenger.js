@@ -238,7 +238,45 @@ var gMailInit = {
     if (baseWindow) {
       this._forgetLinuxTrayWindow();
       baseWindow.visibility = true;
+      if (Services.appinfo.isWayland) {
+        window.requestAnimationFrame(() => this._refreshAfterTrayRestore());
+      }
     }
+  },
+
+  _refreshAfterTrayRestore() {
+    if (
+      this._linuxTrayWindow ||
+      window.windowState != window.STATE_NORMAL ||
+      document.documentElement.hasAttribute("tiled")
+    ) {
+      return;
+    }
+
+    // A resize refreshes Wayland's hit testing after the window is remapped.
+    const { outerWidth: width, outerHeight: height } = window;
+    const targetWidth = width + (width + 2 <= screen.availWidth ? 2 : -2);
+    const isNudged = () =>
+      !this._linuxTrayWindow &&
+      window.windowState == window.STATE_NORMAL &&
+      !document.documentElement.hasAttribute("tiled") &&
+      Math.abs(window.outerWidth - targetWidth) <= 1 &&
+      Math.abs(window.outerHeight - height) <= 1;
+    const finish = () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener("resize", onResize);
+      if (isNudged()) {
+        window.resizeTo(width, height);
+      }
+    };
+    const onResize = () => {
+      if (isNudged()) {
+        finish();
+      }
+    };
+    const timeout = window.setTimeout(finish, 250);
+    window.addEventListener("resize", onResize);
+    window.resizeTo(targetWidth, height);
   },
 
   _forgetLinuxTrayWindow() {
