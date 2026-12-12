@@ -51,12 +51,14 @@ leave a pinned Thunderbird icon visible. The dock configuration was backed up.
 click with the installed update. Permanent login and distro package removal
 remain pending. The signed stock package is cached for rollback.
 
-**Pointer alignment:** The owner reported that clickable controls were offset
-on KDE Wayland at 175%. An isolated KDE compositor showed a small fractional
-coordinate discrepancy, unchanged after hiding and showing the window, and
-exact coordinate matches when Gecko used integer buffers. The fork alone now
-loads `~/.local/opt/thunderbird-ass/defaults/pref/thunderbird-ass-wayland.js`;
-KDE remains at 175%. The owner replied “das it” after that change. Preserve
-the app-local pref when updating this installation. The installed default
-matched all 15 simulated click coordinates at 175%, including after remapping
-and in windowed mode.
+**Pointer alignment is still open.** The owner clarified that a fresh window
+works, but clicking the tray icon to restore the window can leave targets
+offset on KDE Wayland at 175%. An isolated KDE compositor showed a small
+fractional coordinate difference, unchanged after hiding/showing, and integer
+buffers aligned all 15 simulated inputs. The owner still reproduced the large
+offset after tray restoration with that workaround, so the app-local override
+was removed for the next launch. KDE remains at 175%.
+
+**Resume:** Compare input alignment before and after native tray activation on
+the affected desktop. Check whether resizing the affected window realigns
+rendering and input before changing the tray or Wayland widget code.
