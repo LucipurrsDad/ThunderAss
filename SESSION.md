@@ -65,7 +65,9 @@ refreshes a regular Wayland window through a 2 CSS-pixel resize after remapping
 and restores its original size. At the live desktop's 175% setting, a disposable
 profile reported `980 → 982 → 980` with unchanged height and unchanged
 maximized state and size. The old build emitted no resize. The actual offset
-still needs owner confirmation after this update.
+was previously reported after tray restore. After testing the update, the
+owner said it was “much better” and that the dropdown made the restore
+location apparent and was acceptable.
 
 **Installed resize update:** `dist-local/thunderbird-ass-3c30a0d.tar.xz`,
 SHA-256 `8494fa64fc400624376ac2c2742cd9180be4e6bc4954de20fbfd53fb3eeef692`.
