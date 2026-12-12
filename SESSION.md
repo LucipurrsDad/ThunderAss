@@ -15,6 +15,13 @@ The build took about 45 minutes using four compiler jobs across `/tmp` and
 `/dev/shm` with zram swap. Both RAM build directories were removed. The prior
 package is `dist-local/thunderbird-ass-50bd058-xz.tar.xz`.
 
+**Installed frontend update:** `dist-local/thunderbird-ass-c827431.tar.xz`,
+SHA-256 `2fba95db948d3156629ad705742f3107e1c5559ca7cf0db64a9a3c499fbad531`.
+The package reuses the compiled tray build and replaces only the three changed
+JavaScript files. It passed the same disposable-profile KDE verification after
+packaging. The previous installed frontend is saved as
+`~/.local/opt/thunderbird-ass/omni.ja.before-c827431`.
+
 **Checks:** With the packaged app and fresh profiles on KDE Wayland, native
 close removed the taskbar window while the same PID stayed in the tray.
 Status Notifier activation and the Open menu restored the same PID. Quit
@@ -40,7 +47,6 @@ the current test to stock, quit the fork and run
 The old stock launcher was unpinned from KDE's dock so the tray test does not
 leave a pinned Thunderbird icon visible. The dock configuration was backed up.
 
-**Next:** Package and install the frontend update, then have the owner repeat
-the tray click, in-window close, and live notification click. Permanent login
-and distro package removal remain pending. The signed stock package is cached
-for rollback.
+**Next:** Owner repeats the tray click, in-window close, and live notification
+click with the installed update. Permanent login and distro package removal
+remain pending. The signed stock package is cached for rollback.
