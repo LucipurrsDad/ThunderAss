@@ -83,14 +83,19 @@ the new app name, localized strings, and native tray labels for the next build.
 tray sizes. The owner selected Cape Mail. The SVG, symbolic variant and eight
 raster sizes are installed in the user hicolor theme; the KDE launcher uses
 them. The source at `8e4ff6c` was pushed to
-`https://github.com/LucipurrsDad/ThunderAss`, and the native rebrand build
-was launched under `thunderass-brand-build-414036.scope` in RAM. Next: verify
-the packaged name, bundled icon, and KDE tray behavior.
+`https://github.com/LucipurrsDad/ThunderAss`. The native rebrand built in RAM in
+44m 23s, then packaged in about 15 seconds. Archive:
+`dist-local/thunderass-8e4ff6c.tar.xz`, SHA-256
+`648507f2f1de5bf9f5a7191be813603599c213443bb01ddec91112e25010591a`.
+The disposable KDE launch registered ThunderAss as the tray title, used the
+bundled Cape Mail icon, and exposed branded Open and Quit entries. All eight
+bundled PNGs matched the approved source icons.
 
 **Native Linux packaging:** `packaging/build-packages.sh` builds x86-64
 pacman, APT, and RPM packages from one `mach package` archive. The install
 helper routes Fedora Atomic to `rpm-ostree`. All three formats were produced
 and inspected using the previous fork archive, and route selection passed dry
-runs including the isolated Atomic marker. Native package installations on
-Debian and Fedora Atomic have not been exercised. Generate the branded
-artifacts when the rebrand build finishes.
+runs including the isolated Atomic marker. The branded release packages and
+verified `SHA256SUMS` are now in `dist-local/native-161.0-1/`. No system package
+installation, reboot, or GitHub asset upload was performed. Live installation
+on Debian and Fedora Atomic remains untested.
