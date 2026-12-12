@@ -7,7 +7,9 @@ use nserror::nsresult;
 use nsstring::{nsACString, nsAString, nsCString, nsString};
 use std::io::{BufRead, BufReader, Cursor, Seek};
 use std::os::raw::c_char;
-use std::{env, fmt, sync::OnceLock};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, OnceLock};
+use std::{env, fmt};
 use std::{fs, vec};
 use thin_vec::ThinVec;
 use xpcom::interfaces::{
@@ -148,6 +150,8 @@ fn load_image_from_disk(icon: &XdgIcon) -> Option<IconData> {
 
 /// Status Notifier Item (Tray Area Icon) model
 pub struct SystemTray {
+    available: Arc<AtomicBool>,
+
     /// unique identity
     id: &'static str,
 
@@ -324,9 +328,15 @@ impl SystemTray {
     }
 
     /// Create a new tray icon with the given title
-    pub fn new(id: &'static str, icon: XdgIcon, title: impl AsRef<str>) -> Self {
+    pub fn new(
+        id: &'static str,
+        icon: XdgIcon,
+        title: impl AsRef<str>,
+        available: Arc<AtomicBool>,
+    ) -> Self {
         let cached_icon_pixmap = load_image_from_disk(&icon);
         Self {
+            available,
             id,
             icon,
             icon_pixmap: Default::default(),
@@ -402,6 +412,25 @@ impl SystemTray {
 }
 
 impl ksni::Tray for SystemTray {
+    fn activate(&mut self, _x: i32, _y: i32) {
+        if let Err(error) = self.dispatch_action(Action::Restore) {
+            log::warn!("Unable to restore windows from the tray: {error}");
+        }
+    }
+
+    fn watcher_online(&self) {
+        self.available.store(true, Ordering::Release);
+    }
+
+    fn watcher_offine(&self) -> bool {
+        if self.available.swap(false, Ordering::AcqRel)
+            && let Err(error) = self.dispatch_action(Action::Restore)
+        {
+            log::warn!("Unable to restore windows after losing the tray: {error}");
+        }
+        true
+    }
+
     fn id(&self) -> String {
         self.id.to_string()
     }

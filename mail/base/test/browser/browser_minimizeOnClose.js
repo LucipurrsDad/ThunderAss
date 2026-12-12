@@ -2,7 +2,34 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, you can obtain one at http://mozilla.org/MPL/2.0/. */
 
-add_task(async function testLastMailWindowMinimizes() {
+Services.scriptloader.loadSubScript(
+  "chrome://mochikit/content/tests/SimpleTest/MockObjects.js",
+  this
+);
+
+let trayAvailable = false;
+
+add_setup(() => {
+  class MockTrayControl {
+    QueryInterface = ChromeUtils.generateQI(["nsIMessengerLinuxTrayControl"]);
+    get trayAvailable() {
+      return trayAvailable;
+    }
+    updateUnreadCount() {}
+    onExit() {}
+    get isInDoNotDisturbMode() {
+      return false;
+    }
+  }
+  const integration = new MockObjectRegisterer(
+    "@mozilla.org/messenger/osintegration;1",
+    MockTrayControl
+  );
+  integration.register();
+  registerCleanupFunction(() => integration.unregister());
+});
+
+add_task(async function testLastMailWindowMinimizesWithoutTray() {
   registerCleanupFunction(() => window.restore());
 
   window.requestWindowClose();
@@ -12,6 +39,26 @@ add_task(async function testLastMailWindowMinimizes() {
   );
   Assert.ok(!window.closed, "The mail window is still running");
   window.restore();
+  await TestUtils.waitForCondition(
+    () => window.windowState != window.STATE_MINIMIZED,
+    "Restoring the window should leave the minimized state"
+  );
+});
+
+add_task(function testLastMailWindowHidesWhenTrayIsAvailable() {
+  const baseWindow = window.docShell.treeOwner.QueryInterface(Ci.nsIBaseWindow);
+  const restoreTopic = "mail-linux-tray-restore";
+  trayAvailable = true;
+  try {
+    window.requestWindowClose();
+    Assert.ok(!baseWindow.visibility, "The main window is hidden");
+    Assert.ok(!window.closed, "The mail window is still running");
+    Services.obs.notifyObservers(null, restoreTopic);
+    Assert.ok(baseWindow.visibility, "Tray activation shows the main window");
+  } finally {
+    Services.obs.notifyObservers(null, restoreTopic);
+    trayAvailable = false;
+  }
 });
 
 add_task(async function testMinimizeOnCloseCanBeDisabled() {

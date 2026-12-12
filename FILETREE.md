@@ -18,6 +18,12 @@ thunderbird-ass/
         ├── jar.mn                             Includes the handler on GTK builds
         └── test/browser/
             ├── browser2.toml                  Registers the Linux regression test
-            ├── browser_minimizeOnClose.js     Checks last-window minimize and opt-out
+            ├── browser_minimizeOnClose.js     Checks tray-hide, fallback, restore and opt-out
             └── browser_startInTray.js         Updates the Windows startup test hook
 ```
+
+`mail/locales/en-US/messenger/menubar.ftl` labels the tray's Open action.
+`mailnews/base/public/nsIMessengerOSIntegration.idl` exposes Linux tray
+availability. Under `rust/sys_tray/src/`, `actions.rs` restores the window on the
+main thread, `linux/mod.rs` adds the Open menu item, and `linux/system_tray.rs`
+handles activation and watcher state.

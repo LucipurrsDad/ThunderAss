@@ -1,8 +1,9 @@
 # Session
 
-**Stage:** Thunderbird 161.0 source fork installed for owner testing. KDE Wayland
-close, restore, and minimized startup verified. Live mail alert and permanent
-cutover pending.
+**Stage:** The owner reported successful mail alert behavior in the installed
+fork, with one outstanding issue: **×** minimizes to the taskbar rather than
+hiding in the tray. Source now handles tray hide and restore; its new build and
+KDE verification are pending.
 
 **Done:** Based the fork on `THUNDERBIRD_161_0_RELEASE` (`a6a95fa`). Added
 minimize-on-close for Linux's last mail window, opt-in minimized startup, and a
@@ -29,6 +30,8 @@ this session; KDE login still starts it on the next login. To roll back the
 current test, quit the fork and run
 `systemctl --user start thunderbird-background.service`.
 
-**Next:** Owner to verify a new-mail notification after closing with **×**.
-After approval, switch login to the fork and remove the distro package with
-administrator authorization. Its signed package is cached for rollback.
+**Next:** Build and package the tray version in RAM. Verify that **×** hides
+the window from the taskbar, clicking the tray item restores it in the same
+process, and the tray's Quit action exits. Then update the test installation
+and repeat the mail alert check. Permanent login and distro package removal
+remain pending. The signed stock package is cached for rollback.

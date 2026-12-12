@@ -2,12 +2,14 @@
 
 An independent Thunderbird source fork based on `THUNDERBIRD_161_0_RELEASE`.
 Its Linux change keeps Thunderbird checking mail when the last main mail window
-is closed: **×** minimizes it to the taskbar and **Quit** still exits. Set
+is closed: **×** hides it in the system tray. Click the tray icon or choose
+**Open** to bring it back. **Quit** still exits. If the tray is unavailable, the
+window minimizes to the taskbar instead. Set
 `mail.linux.minimizeOnClose` to `false` in the Config Editor to disable this.
 
 For a login launch, set `THUNDERBIRD_ASS_START_MINIMIZED=1` in the launcher
-environment. Initial account setup opens normally. The launch still creates a
-taskbar window; on Linux it requests minimization after the first paint.
+environment. Initial account setup opens normally. On Linux the background
+launch requests the tray or taskbar fallback after the first paint.
 
 ## Building the fork
 
@@ -19,7 +21,7 @@ upstream build instructions below. A Linux `mozconfig` needs
 
 Validate with `./mach mochitest comm/mail/base/test/browser/browser_minimizeOnClose.js`
 and a KDE Wayland session using a separate profile. Test login startup, closing
-with **×**, restoring from the taskbar, receiving an alert from another
+with **×**, restoring from the tray, receiving an alert from another
 account while minimized, and intentional quit before replacing an installed
 client. Rebase onto supported Thunderbird releases for security updates.
 

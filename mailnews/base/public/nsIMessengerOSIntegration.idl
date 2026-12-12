@@ -36,3 +36,8 @@ interface nsIMessengerOSIntegration : nsISupports {
    */
   readonly attribute boolean isInDoNotDisturbMode;
 };
+
+[scriptable, uuid(03875437-dbdc-4a30-8be7-325cfca010f2)]
+interface nsIMessengerLinuxTrayControl : nsIMessengerOSIntegration {
+  readonly attribute boolean trayAvailable;
+};

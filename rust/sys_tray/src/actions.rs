@@ -6,12 +6,14 @@
 
 use nserror::nsresult;
 use xpcom::get_service;
-use xpcom::interfaces::nsIAppStartup;
+use xpcom::interfaces::{nsIAppStartup, nsIObserverService};
 
 /// Actions from the tray menu
 /// Note: For thread safety we *must* safely support Copy!
 #[derive(Clone, Copy, Debug)]
 pub enum Action {
+    /// Restore mail windows hidden in the tray.
+    Restore,
     /// Quit menu has been pressed
     Quit,
 }
@@ -23,7 +25,22 @@ pub enum Action {
 /// threading design.
 pub(crate) fn handle_action(action: Action) -> Result<(), nsresult> {
     match &action {
+        Action::Restore => restore_mail_windows(),
         Action::Quit => request_quit(),
+    }
+}
+
+fn restore_mail_windows() -> Result<(), nsresult> {
+    let service = get_service::<nsIObserverService>(c"@mozilla.org/observer-service;1")
+        .ok_or(nserror::NS_ERROR_NO_INTERFACE)?;
+    unsafe {
+        service
+            .NotifyObservers(
+                std::ptr::null(),
+                c"mail-linux-tray-restore".as_ptr(),
+                std::ptr::null(),
+            )
+            .to_result()
     }
 }
 

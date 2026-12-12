@@ -174,7 +174,7 @@ var gMailInit = {
       );
       if (firstWindow || (await _restoredWindowStatePromise) != null) {
         await firstPaint;
-        window.minimize();
+        this._putInLinuxTray();
       }
       return;
     }
@@ -197,6 +197,39 @@ var gMailInit = {
     if (restoredWindowState != null) {
       putWindowInBackground();
     }
+  },
+
+  _putInLinuxTray() {
+    let tray;
+    try {
+      tray = Cc["@mozilla.org/messenger/osintegration;1"].getService(
+        Ci.nsIMessengerLinuxTrayControl
+      );
+    } catch {
+      // Linux builds without tray integration still support minimization.
+    }
+    if (!tray?.trayAvailable) {
+      window.minimize();
+      return;
+    }
+
+    const baseWindow = window.docShell.treeOwner.QueryInterface(Ci.nsIBaseWindow);
+    if (!baseWindow.visibility) {
+      return;
+    }
+
+    const restoreTopic = "mail-linux-tray-restore";
+    const removeObserver = () =>
+      Services.obs.removeObserver(restore, restoreTopic);
+    const restore = () => {
+      removeObserver();
+      window.removeEventListener("unload", removeObserver);
+      baseWindow.visibility = true;
+      window.focus();
+    };
+    Services.obs.addObserver(restore, restoreTopic);
+    window.addEventListener("unload", removeObserver, { once: true });
+    baseWindow.visibility = false;
   },
 
   /**

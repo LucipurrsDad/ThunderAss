@@ -15,7 +15,8 @@ use std::ffi::CStr;
 use std::os::raw::c_void;
 use std::path::Path;
 use std::rc::Rc;
-use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 use std::thread;
 use system_tray::{SystemTray, TrayItem, XdgIcon};
 use xpcom::interfaces::{imgIContainer, nsIPrefBranch};
@@ -127,8 +128,9 @@ pub unsafe extern "C" fn nsLinuxSysTrayHandlerConstructor(
 }
 
 /// System tray implementation for Linux
-#[xpcom::xpcom(implement(nsIMessengerOSIntegration), atomic)]
+#[xpcom::xpcom(implement(nsIMessengerLinuxTrayControl), atomic)]
 pub struct LinuxSysTrayHandler {
+    available: Arc<AtomicBool>,
     handle: ksni::Handle<SystemTray>,
     unity_connection: Mutex<Option<dbus::blocking::Connection>>,
 }
@@ -183,16 +185,37 @@ impl LinuxSysTrayHandler {
             .ok()
             .unwrap_or_else(|| XdgIcon::for_desktop("thunderbird"));
 
-        // Build our menu structure
-        let menus = [TrayItem::ActionItem {
-            label: quit_msg.into(),
-            icon: None,
-            action: Action::Quit,
-            enabled: true,
-            visible: true,
-        }];
+        let open_msg = bundle
+            .get_message("system-tray-menuitem-open")
+            .expect("Message doesn't exist.")
+            .value()
+            .expect("Message has no value.");
+        errors.clear();
+        let open_msg = bundle.format_pattern(open_msg, None, &mut errors);
+        if !errors.is_empty() {
+            log::error!(target: "system_tray", "translation issues: {errors:?}");
+        }
 
-        let tray = SystemTray::new("Thunderbird", icon, app_name).with_items(menus);
+        let menus = [
+            TrayItem::ActionItem {
+                label: open_msg.into(),
+                icon: None,
+                action: Action::Restore,
+                enabled: true,
+                visible: true,
+            },
+            TrayItem::ActionItem {
+                label: quit_msg.into(),
+                icon: None,
+                action: Action::Quit,
+                enabled: true,
+                visible: true,
+            },
+        ];
+
+        let available = Arc::new(AtomicBool::new(false));
+        let tray =
+            SystemTray::new("Thunderbird", icon, app_name, available.clone()).with_items(menus);
         let service = ksni::TrayService::new(tray);
         let handle = service.handle();
         if get_bool_pref(c"mail.biff.show_tray_icon_always").unwrap_or(true) {
@@ -212,9 +235,15 @@ impl LinuxSysTrayHandler {
             }
         };
         LinuxSysTrayHandler::allocate(InitLinuxSysTrayHandler {
+            available,
             handle,
             unity_connection: Mutex::new(unity_connection),
         })
+    }
+
+    xpcom_method!(get_tray_available => GetTrayAvailable() -> bool);
+    fn get_tray_available(&self) -> Result<bool, nsresult> {
+        Ok(self.available.load(Ordering::Acquire))
     }
 
     fn emit_unity_launcher_count(&self, count: u32) {

@@ -16,12 +16,13 @@ window.addEventListener("close", event => {
     return;
   }
 
-  event.preventDefault();
-
   if (linux) {
-    window.minimize();
+    window.gMailInit._putInLinuxTray();
+    event.preventDefault();
     return;
   }
+
+  event.preventDefault();
 
   const baseWindow = window.docShell.treeOwner.QueryInterface(Ci.nsIBaseWindow);
   Cc["@mozilla.org/messenger/osintegration;1"]
