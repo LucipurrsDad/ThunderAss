@@ -25,6 +25,8 @@ thunderbird-ass/
 
 `mail/locales/en-US/messenger/menubar.ftl` labels the tray's Open action.
 `mail/branding/nightly/` defines the ThunderAss display name and localized brand strings.
+`mail/branding/nightly/content/about-logo.svg` is the Cape Mail master; the
+`default*.png` files serve Linux app, notification, and tray sizes.
 `mail/modules/MailUtils.sys.mjs` restores the hidden window before opening mail
 from a desktop alert.
 `mailnews/base/public/nsIMessengerOSIntegration.idl` exposes Linux tray

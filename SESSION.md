@@ -78,4 +78,6 @@ process alive.
 **Branding:** The KDE launcher now displays **ThunderAss**. The source stages
 the new app name, localized strings, and native tray labels for the next build.
 `branding/icon-studies.html` shows three ASSCOIN-relief concepts at desktop and
-tray sizes. The icon and packaged brand update are pending the owner's choice.
+tray sizes. The owner selected Cape Mail. The SVG, symbolic variant and eight
+raster sizes are installed in the user hicolor theme; the KDE launcher uses
+them. The full native rebrand build and installed app validation are next.
