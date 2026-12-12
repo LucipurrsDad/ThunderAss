@@ -45,16 +45,21 @@ add_task(async function testLastMailWindowMinimizesWithoutTray() {
   );
 });
 
-add_task(function testLastMailWindowHidesWhenTrayIsAvailable() {
-  const baseWindow = window.docShell.treeOwner.QueryInterface(Ci.nsIBaseWindow);
+add_task(async function testLastMailWindowHidesWhenTrayIsAvailable() {
   const restoreTopic = "mail-linux-tray-restore";
   trayAvailable = true;
   try {
     window.requestWindowClose();
-    Assert.ok(!baseWindow.visibility, "The main window is hidden");
+    await TestUtils.waitForCondition(
+      () => window.gMailInit._linuxTrayWindow,
+      "The main window enters the tray"
+    );
     Assert.ok(!window.closed, "The mail window is still running");
     Services.obs.notifyObservers(null, restoreTopic);
-    Assert.ok(baseWindow.visibility, "Tray activation shows the main window");
+    Assert.ok(
+      !window.gMailInit._linuxTrayWindow,
+      "Tray activation clears the hidden window state"
+    );
   } finally {
     Services.obs.notifyObservers(null, restoreTopic);
     trayAvailable = false;

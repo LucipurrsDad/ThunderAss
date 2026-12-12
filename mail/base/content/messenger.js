@@ -107,6 +107,8 @@ var delayedStartupPromise = new Promise(resolve => {
 let _restoredWindowStatePromise;
 
 var gMailInit = {
+  _linuxTrayWindow: null,
+
   onBeforeInitialXULLayout() {
     // Set a sane starting width/height for all resolutions on new profiles.
     // Do this before the window loads.
@@ -200,6 +202,10 @@ var gMailInit = {
   },
 
   _putInLinuxTray() {
+    if (window.closed || this._linuxTrayWindow) {
+      return;
+    }
+
     let tray;
     try {
       tray = Cc["@mozilla.org/messenger/osintegration;1"].getService(
@@ -213,23 +219,33 @@ var gMailInit = {
       return;
     }
 
-    const baseWindow = window.docShell.treeOwner.QueryInterface(Ci.nsIBaseWindow);
-    if (!baseWindow.visibility) {
-      return;
-    }
+    this._linuxTrayWindow = window.docShell.treeOwner.QueryInterface(
+      Ci.nsIBaseWindow
+    );
+    Services.obs.addObserver(this, "mail-linux-tray-restore");
+    this._linuxTrayWindow.visibility = false;
+  },
 
-    const restoreTopic = "mail-linux-tray-restore";
-    const removeObserver = () =>
-      Services.obs.removeObserver(restore, restoreTopic);
-    const restore = () => {
-      removeObserver();
-      window.removeEventListener("unload", removeObserver);
+  observe(_subject, topic) {
+    if (topic == "mail-linux-tray-restore") {
+      this.restoreFromLinuxTray();
+      window.requestAnimationFrame(() => window.focus());
+    }
+  },
+
+  restoreFromLinuxTray() {
+    const baseWindow = this._linuxTrayWindow;
+    if (baseWindow) {
+      this._forgetLinuxTrayWindow();
       baseWindow.visibility = true;
-      window.focus();
-    };
-    Services.obs.addObserver(restore, restoreTopic);
-    window.addEventListener("unload", removeObserver, { once: true });
-    baseWindow.visibility = false;
+    }
+  },
+
+  _forgetLinuxTrayWindow() {
+    if (this._linuxTrayWindow) {
+      this._linuxTrayWindow = null;
+      Services.obs.removeObserver(this, "mail-linux-tray-restore");
+    }
   },
 
   /**
@@ -501,6 +517,7 @@ var gMailInit = {
    *  It's being unloaded!  Right now!
    */
   onUnload() {
+    this._forgetLinuxTrayWindow();
     Services.obs.notifyObservers(window, "mail-unloading-messenger");
 
     if (gRightMouseButtonSavedSelection) {

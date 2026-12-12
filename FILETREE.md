@@ -23,6 +23,8 @@ thunderbird-ass/
 ```
 
 `mail/locales/en-US/messenger/menubar.ftl` labels the tray's Open action.
+`mail/modules/MailUtils.sys.mjs` restores the hidden window before opening mail
+from a desktop alert.
 `mailnews/base/public/nsIMessengerOSIntegration.idl` exposes Linux tray
 availability and `mailnews/mailnews.js` enables the Linux tray icon by default.
 Under `rust/sys_tray/src/`, `actions.rs` restores the window on the

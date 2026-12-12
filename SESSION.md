@@ -1,9 +1,8 @@
 # Session
 
-**Stage:** Tray build installed for owner testing. The owner verified a
-new-mail alert with the previous taskbar build. KDE tray behavior is verified
-with the new build; owner confirmation of mail alerts while in the tray and
-permanent cutover are pending.
+**Stage:** Owner confirmed an incoming alert about 30 seconds after sending
+while hidden in the tray. Follow-up fixes address close-button handling and
+revealing the window when a desktop notification opens a message.
 
 **Done:** Based the fork on `THUNDERBIRD_161_0_RELEASE` (`a6a95fa`). Added
 minimize-on-close for Linux's last mail window, opt-in minimized startup, and a
@@ -23,6 +22,12 @@ cleanly exited while in the tray. Background startup entered the tray, and
 disabling the tray fell back to taskbar minimization. The in-tree browser test
 was not run.
 
+**Follow-up checks:** In a real packaged application with a disposable profile
+and synthetic message, the original notification target selected the mail tab
+and message but left the window unmapped. The patched target mapped the same
+window and selected the synthetic message from an open Calendar tab. Three
+close-handler/restore cycles also passed with the patch.
+
 **Owner test:** `thunderbird-ass-test.service` runs the fork without automatic
 restarts, on a separate copy of the mail profile at
 `~/.config/thunderbird-ass/test-profile`. The updated fork owns the copied
@@ -35,6 +40,7 @@ the current test to stock, quit the fork and run
 The old stock launcher was unpinned from KDE's dock so the tray test does not
 leave a pinned Thunderbird icon visible. The dock configuration was backed up.
 
-**Next:** Owner verifies a new-mail alert after **×** hides the installed fork
-in the tray. Permanent login and distro package removal remain pending. The
-signed stock package is cached for rollback.
+**Next:** Package and install the frontend update, then have the owner repeat
+the tray click, in-window close, and live notification click. Permanent login
+and distro package removal remain pending. The signed stock package is cached
+for rollback.

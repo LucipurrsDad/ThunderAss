@@ -16,13 +16,13 @@ window.addEventListener("close", event => {
     return;
   }
 
+  event.preventDefault();
+
   if (linux) {
-    window.gMailInit._putInLinuxTray();
-    event.preventDefault();
+    // Let the toolbar command or native close event finish before unmapping GTK.
+    window.setTimeout(() => window.gMailInit._putInLinuxTray(), 0);
     return;
   }
-
-  event.preventDefault();
 
   const baseWindow = window.docShell.treeOwner.QueryInterface(Ci.nsIBaseWindow);
   Cc["@mozilla.org/messenger/osintegration;1"]

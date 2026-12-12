@@ -438,6 +438,8 @@ export var MailUtils = {
     // Try opening new tabs in a 3pane window
     const mail3PaneWindow = Services.wm.getMostRecentWindow("mail:3pane");
     if (mail3PaneWindow) {
+      mail3PaneWindow.gMailInit?.restoreFromLinuxTray();
+
       if (openIfMessagePaneHidden) {
         const tab =
           mail3PaneWindow.document.getElementById("tabmail").tabInfo[0];
