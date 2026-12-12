@@ -5,6 +5,7 @@ This lists the fork changes; the rest of the Thunderbird tree is upstream.
 ```text
 thunderbird-ass/
 ├── README.md                                  Fork usage and upstream build links
+├── LICENSE                                    Mozilla Public License 2.0 text
 ├── SESSION.md                                 Build checkpoint and validation pending
 ├── FILETREE.md                                Map of fork changes
 ├── branding/icon-studies.html                  Three ThunderAss concepts at app and tray sizes

@@ -99,3 +99,11 @@ runs including the isolated Atomic marker. The branded release packages and
 verified `SHA256SUMS` are now in `dist-local/native-161.0-1/`. No system package
 installation, reboot, or GitHub asset upload was performed. Live installation
 on Debian and Fedora Atomic remains untested.
+
+**Repository ownership:** The README now lists ThunderAss features, supported
+packages, and upstream and artwork credit; the root `LICENSE` contains MPL
+2.0. GitHub currently marks `LucipurrsDad/ThunderAss` as a public fork. The
+owner is its only collaborator, and GitHub reports no child forks, stars,
+subscribers, issues, pull requests, or releases. GitHub's permanent
+**Leave fork network** action still needs owner confirmation. The installed
+application and mail profile were not modified.
