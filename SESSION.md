@@ -50,3 +50,13 @@ leave a pinned Thunderbird icon visible. The dock configuration was backed up.
 **Next:** Owner repeats the tray click, in-window close, and live notification
 click with the installed update. Permanent login and distro package removal
 remain pending. The signed stock package is cached for rollback.
+
+**Pointer alignment:** The owner reported that clickable controls were offset
+on KDE Wayland at 175%. An isolated KDE compositor showed a small fractional
+coordinate discrepancy, unchanged after hiding and showing the window, and
+exact coordinate matches when Gecko used integer buffers. The fork alone now
+loads `~/.local/opt/thunderbird-ass/defaults/pref/thunderbird-ass-wayland.js`;
+KDE remains at 175%. The owner replied “das it” after that change. Preserve
+the app-local pref when updating this installation. The installed default
+matched all 15 simulated click coordinates at 175%, including after remapping
+and in windowed mode.
