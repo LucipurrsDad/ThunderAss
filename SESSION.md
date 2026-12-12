@@ -32,6 +32,8 @@ The prior user-local install is backed up at
 for this session; KDE login still starts it on the next login. To roll back
 the current test to stock, quit the fork and run
 `systemctl --user start thunderbird-background.service`.
+The old stock launcher was unpinned from KDE's dock so the tray test does not
+leave a pinned Thunderbird icon visible. The dock configuration was backed up.
 
 **Next:** Owner verifies a new-mail alert after **×** hides the installed fork
 in the tray. Permanent login and distro package removal remain pending. The
