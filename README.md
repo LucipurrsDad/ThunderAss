@@ -1,7 +1,8 @@
 # ThunderAss
 
 An independent Thunderbird source fork based on `THUNDERBIRD_161_0_RELEASE`.
-The source repository is `thunderbird-ass`. Native packages install the
+The source repository is [ThunderAss](https://github.com/LucipurrsDad/ThunderAss).
+Native packages install the
 `thunderass` command.
 Its Linux change keeps Thunderbird checking mail when the last main mail window
 is closed: **×** hides it in the system tray. Click the tray icon or choose

@@ -81,7 +81,7 @@ the new app name, localized strings, and native tray labels for the next build.
 tray sizes. The owner selected Cape Mail. The SVG, symbolic variant and eight
 raster sizes are installed in the user hicolor theme; the KDE launcher uses
 them. The source at `8e4ff6c` was pushed to
-`https://github.com/LucipurrsDad/thunderbird-ass`, and the native rebrand build
+`https://github.com/LucipurrsDad/ThunderAss`, and the native rebrand build
 was launched under `thunderass-brand-build-414036.scope` in RAM. Next: verify
 the packaged name, bundled icon, and KDE tray behavior.
 

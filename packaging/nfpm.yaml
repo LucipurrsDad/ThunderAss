@@ -8,7 +8,7 @@ section: mail
 priority: optional
 maintainer: ThunderAss maintainers <LucipurrsDad@users.noreply.github.com>
 description: Thunderbird-based mail client with native Linux close-to-tray
-homepage: https://github.com/LucipurrsDad/thunderbird-ass
+homepage: https://github.com/LucipurrsDad/ThunderAss
 license: MPL-2.0
 contents:
   - src: ./root/usr/
