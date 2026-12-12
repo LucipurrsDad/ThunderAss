@@ -141,11 +141,20 @@ var gMailInit = {
     const firstWindow = !SessionStoreManager.initialized;
     _restoredWindowStatePromise = SessionStoreManager.loadingWindow(window);
 
-    // Hide this window on startup (if required).
-    this._startInTray(firstWindow);
+    this._startInBackground(firstWindow);
   },
 
-  _startInTrayEnabled() {
+  _startInBackgroundEnabled() {
+    if (AppConstants.platform == "linux") {
+      return (
+        Services.env.get("THUNDERBIRD_ASS_START_MINIMIZED") == "1" &&
+        !isFirstRun()
+      );
+    }
+    if (AppConstants.platform != "win") {
+      return false;
+    }
+
     const closeToTray = Services.prefs.getBoolPref("mail.closeToTray", false);
     return (
       closeToTray &&
@@ -153,14 +162,24 @@ var gMailInit = {
     );
   },
 
-  async _startInTray(firstWindow) {
-    if (!this._startInTrayEnabled()) {
+  async _startInBackground(firstWindow) {
+    if (!this._startInBackgroundEnabled()) {
       return;
     }
 
-    // When start in tray is enabled, hide the first window as well as all
-    // windows restored by the SessionStoreManager.
-    const hideWindow = () => {
+    if (AppConstants.platform == "linux") {
+      // Gecko's initial sizing can reset the GTK window's size mode.
+      const firstPaint = new Promise(resolve =>
+        window.addEventListener("MozAfterPaint", resolve, { once: true })
+      );
+      if (firstWindow || (await _restoredWindowStatePromise) != null) {
+        await firstPaint;
+        window.minimize();
+      }
+      return;
+    }
+
+    const putWindowInBackground = () => {
       const baseWindow = window.docShell.treeOwner.QueryInterface(
         Ci.nsIBaseWindow
       );
@@ -170,16 +189,13 @@ var gMailInit = {
     };
 
     if (firstWindow) {
-      // This is the first window ever displayed, hide it now.
-      hideWindow();
+      putWindowInBackground();
       return;
     }
 
     const restoredWindowState = await _restoredWindowStatePromise;
     if (restoredWindowState != null) {
-      // This window is one of the windows that are being restored, hide it as
-      // soon as its state is known.
-      hideWindow();
+      putWindowInBackground();
     }
   },
 
@@ -298,13 +314,12 @@ var gMailInit = {
       { once: true }
     );
 
-    if (!this._startInTrayEnabled()) {
+    if (AppConstants.platform != "win" || !this._startInBackgroundEnabled()) {
       // Perform delayed startup after the first paint of the window.
       this._boundDelayedStartup = this._delayedStartup.bind(this);
       window.addEventListener("MozAfterPaint", this._boundDelayedStartup);
     } else {
-      // Start to tray is enabled, the window will not be painted straight away.
-      // Perform delayed startup now.
+      // A window starting in the tray won't paint until it is shown.
       this._delayedStartup();
     }
   },

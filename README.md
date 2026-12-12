@@ -1,4 +1,30 @@
-# Thunderbird
+# thunderbird-ass
+
+An independent Thunderbird source fork based on `THUNDERBIRD_161_0_RELEASE`.
+Its Linux change keeps Thunderbird checking mail when the last main mail window
+is closed: **×** minimizes it to the taskbar and **Quit** still exits. Set
+`mail.linux.minimizeOnClose` to `false` in the Config Editor to disable this.
+
+For a login launch, set `THUNDERBIRD_ASS_START_MINIMIZED=1` in the launcher
+environment. Initial account setup opens normally. The launch still creates a
+taskbar window; on Linux it requests minimization after the first paint.
+
+## Building the fork
+
+Use a Linux build workspace on disk. Check out Firefox at `FIREFOX_161_0_BUILD1`
+and put a full checkout of this fork in its `comm/` directory (disable sparse
+checkout in the development clone before using it as a build tree). Follow the
+upstream build instructions below. A Linux `mozconfig` needs
+`ac_add_options --enable-project=comm/mail`.
+
+Validate with `./mach mochitest comm/mail/base/test/browser/browser_minimizeOnClose.js`
+and a KDE Wayland session using a separate profile. Test login startup, closing
+with **×**, restoring from the taskbar, receiving an alert from another
+account while minimized, and intentional quit before replacing an installed
+client. Rebase onto supported Thunderbird releases for security updates.
+
+## Upstream Thunderbird
+
 Thunderbird is a powerful and customizable open source email client with many users. It is based on the same platform that Firefox uses.
 
 ## Getting Started

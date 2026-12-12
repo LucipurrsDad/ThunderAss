@@ -2,17 +2,26 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, you can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
+
 window.addEventListener("close", event => {
-  if (!Services.prefs.getBoolPref("mail.closeToTray", false)) {
+  const linux = AppConstants.platform == "linux";
+  const pref = linux ? "mail.linux.minimizeOnClose" : "mail.closeToTray";
+  if (!Services.prefs.getBoolPref(pref, false)) {
     return;
   }
 
-  // Only move to the tray when the last three-pane window is being closed.
+  // Other three-pane windows can close without stopping the mail session.
   if (Array.from(Services.wm.getEnumerator("mail:3pane")).length > 1) {
     return;
   }
 
   event.preventDefault();
+
+  if (linux) {
+    window.minimize();
+    return;
+  }
 
   const baseWindow = window.docShell.treeOwner.QueryInterface(Ci.nsIBaseWindow);
   Cc["@mozilla.org/messenger/osintegration;1"]

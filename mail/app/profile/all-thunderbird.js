@@ -1463,6 +1463,9 @@ pref("toolkit.telemetry.bhrPing.enabled", true);
 pref("mail.closeToTray", false);
 pref("mail.closeToTray.startInTray", false);
 #endif
+#ifdef MOZ_WIDGET_GTK
+pref("mail.linux.minimizeOnClose", true);
+#endif
 
 pref("prompts.defaultModalType", 3);
 

@@ -56,4 +56,7 @@ run-if = [
 
 ["browser_messagePaneNavigateAway.js"]
 
+["browser_minimizeOnClose.js"]
+run-if = ["os == 'linux' && !headless"]
+
 ["browser_multiMessageView.js"]

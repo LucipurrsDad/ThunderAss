@@ -52,11 +52,11 @@ async function enableStartInTray(
  */
 function runOnBeforeInitialXULLayout() {
   return new Promise(resolve => {
-    const oldStartInTray = gMailInit._startInTray.bind(gMailInit);
+    const oldStartInBackground = gMailInit._startInBackground.bind(gMailInit);
 
-    gMailInit._startInTray = async (...args) => {
-      await oldStartInTray(...args);
-      gMailInit._startInTray = oldStartInTray;
+    gMailInit._startInBackground = async (...args) => {
+      await oldStartInBackground(...args);
+      gMailInit._startInBackground = oldStartInBackground;
       resolve();
     };
 
