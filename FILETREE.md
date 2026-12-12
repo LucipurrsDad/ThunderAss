@@ -24,6 +24,7 @@ thunderbird-ass/
 
 `mail/locales/en-US/messenger/menubar.ftl` labels the tray's Open action.
 `mailnews/base/public/nsIMessengerOSIntegration.idl` exposes Linux tray
-availability. Under `rust/sys_tray/src/`, `actions.rs` restores the window on the
+availability and `mailnews/mailnews.js` enables the Linux tray icon by default.
+Under `rust/sys_tray/src/`, `actions.rs` restores the window on the
 main thread, `linux/mod.rs` adds the Open menu item, and `linux/system_tray.rs`
 handles activation and watcher state.
