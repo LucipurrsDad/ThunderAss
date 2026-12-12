@@ -66,3 +66,11 @@ and restores its original size. At the live desktop's 175% setting, a disposable
 profile reported `980 → 982 → 980` with unchanged height and unchanged
 maximized state and size. The old build emitted no resize. The actual offset
 still needs owner confirmation after this update.
+
+**Installed resize update:** `dist-local/thunderbird-ass-3c30a0d.tar.xz`,
+SHA-256 `8494fa64fc400624376ac2c2742cd9180be4e6bc4954de20fbfd53fb3eeef692`.
+The packaged app repeated the resize test successfully. Installed its mail UI
+with Gecko's `.purgecaches` marker and backed up the previous UI as
+`omni.ja.before-3c30a0d`. The owner's running process was left open. Use tray
+**Quit** and relaunch to load the update; closing with **×** keeps the previous
+process alive.
