@@ -1,7 +1,8 @@
 # ThunderAss
 
 An independent Thunderbird source fork based on `THUNDERBIRD_161_0_RELEASE`.
-The source repository and Linux launcher command are `thunderbird-ass`.
+The source repository is `thunderbird-ass`. Native packages install the
+`thunderass` command.
 Its Linux change keeps Thunderbird checking mail when the last main mail window
 is closed: **×** hides it in the system tray. Click the tray icon or choose
 **Open** to bring it back. **Quit** still exits. If the tray is unavailable, the
@@ -11,6 +12,35 @@ window minimizes to the taskbar instead. Set
 For a login launch, set `THUNDERBIRD_ASS_START_MINIMIZED=1` in the launcher
 environment. Initial account setup opens normally. On Linux the background
 launch requests the tray or taskbar fallback after the first paint.
+
+## Linux packages
+
+Use the matching package for x86-64:
+
+| Distribution | Package | Installer |
+| --- | --- | --- |
+| Arch and CachyOS | `.pkg.tar.zst` | `pacman -U` |
+| Debian and Ubuntu | `.deb` | `apt-get install` |
+| Fedora and compatible RPM systems | `.rpm` | DNF, or RPM if DNF is unavailable |
+| Fedora Atomic / rpm-ostree hosts | `.rpm` | `rpm-ostree install`, active after the next boot |
+
+Run `./packaging/install.sh [--dry-run] PATH_TO_PACKAGE`. The native package
+installs `thunderass` and its desktop icons. It uses its own profile under
+`~/.config/thunderass/default`. It does not remove Thunderbird or migrate an
+existing profile. Fedora Atomic staging does not reboot the host; the RPM-only
+fallback requires the runtime dependencies to be installed already.
+
+After `./mach package`, build all three formats from the same x86-64 archive
+with [nFPM](https://nfpm.goreleaser.com/):
+
+```sh
+./packaging/build-packages.sh PATH_TO_THUNDERASS.tar.xz 1 dist-local/native-161.0-1
+```
+
+Use a new positive release number for each packaging revision of the same
+application version. The output directory contains the three packages and
+`SHA256SUMS`. Install packages from a trusted source; the helper does not change
+package signature policies.
 
 ## Building the fork
 

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+umask 077
+
+profile="${XDG_CONFIG_HOME:-$HOME/.config}/thunderass/default"
+mkdir -p -- "$profile"
+if [ "${1:-}" = "--background" ]; then
+    export THUNDERBIRD_ASS_START_MINIMIZED=1
+    shift
+fi
+exec /usr/lib/thunderass/thunderbird -profile "$profile" "$@"

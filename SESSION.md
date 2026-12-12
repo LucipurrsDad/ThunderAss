@@ -84,3 +84,11 @@ them. The source at `8e4ff6c` was pushed to
 `https://github.com/LucipurrsDad/thunderbird-ass`, and the native rebrand build
 was launched under `thunderass-brand-build-414036.scope` in RAM. Next: verify
 the packaged name, bundled icon, and KDE tray behavior.
+
+**Native Linux packaging:** `packaging/build-packages.sh` builds x86-64
+pacman, APT, and RPM packages from one `mach package` archive. The install
+helper routes Fedora Atomic to `rpm-ostree`. All three formats were produced
+and inspected using the previous fork archive, and route selection passed dry
+runs including the isolated Atomic marker. Native package installations on
+Debian and Fedora Atomic have not been exercised. Generate the branded
+artifacts when the rebrand build finishes.

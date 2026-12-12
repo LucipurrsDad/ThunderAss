@@ -8,6 +8,13 @@ thunderbird-ass/
 ├── SESSION.md                                 Build checkpoint and validation pending
 ├── FILETREE.md                                Map of fork changes
 ├── branding/icon-studies.html                  Three ThunderAss concepts at app and tray sizes
+├── packaging/
+│   ├── build-packages.sh                      Produces Arch, Debian, and RPM packages from one build
+│   ├── install.sh                             Dispatches local packages to native package managers
+│   ├── nfpm.yaml                              Package contents and distribution dependencies
+│   ├── policies.json                          Leaves upgrades to the package manager
+│   ├── thunderass                             Launches with a separate ThunderAss profile
+│   └── thunderass.desktop                     KDE and other desktop launchers
 ├── dist-local/                                Locally built packages (not tracked)
 └── mail/
     ├── app/profile/all-thunderbird.js         Linux minimize-on-close default

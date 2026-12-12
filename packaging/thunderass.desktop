@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ThunderAss
+Comment=Read and write email
+Exec=thunderass
+Icon=thunderass
+Terminal=false
+Categories=Network;Email;
+StartupWMClass=thunderbird-default
