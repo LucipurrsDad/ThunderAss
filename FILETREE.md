@@ -7,6 +7,7 @@ thunderbird-ass/
 ├── README.md                                  Fork usage and upstream build links
 ├── SESSION.md                                 Build checkpoint and validation pending
 ├── FILETREE.md                                Map of fork changes
+├── branding/icon-studies.html                  Three ThunderAss concepts at app and tray sizes
 ├── dist-local/                                Locally built packages (not tracked)
 └── mail/
     ├── app/profile/all-thunderbird.js         Linux minimize-on-close default
@@ -23,6 +24,7 @@ thunderbird-ass/
 ```
 
 `mail/locales/en-US/messenger/menubar.ftl` labels the tray's Open action.
+`mail/branding/nightly/` defines the ThunderAss display name and localized brand strings.
 `mail/modules/MailUtils.sys.mjs` restores the hidden window before opening mail
 from a desktop alert.
 `mailnews/base/public/nsIMessengerOSIntegration.idl` exposes Linux tray

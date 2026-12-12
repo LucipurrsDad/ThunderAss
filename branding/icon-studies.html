@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThunderAss — Icon studies</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10131b; color: #f2f0e9; }
+  body { max-width: 1080px; margin: auto; padding: clamp(24px, 5vw, 64px); }
+  header { margin-bottom: 36px; }
+  .eyebrow, .number { color: #efbc74; font-size: .76rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+  h1 { margin: .12em 0; font-size: clamp(3rem, 8vw, 5.6rem); letter-spacing: -.075em; line-height: 1; }
+  p { color: #bbc2d1; line-height: 1.55; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 16px; }
+  article { display: flex; flex-direction: column; border: 1px solid #313a4b; border-radius: 20px; padding: 20px; background: #191e29; }
+  article:first-child { border-color: #5e8599; }
+  .hero { display: grid; place-items: center; min-height: 215px; border-radius: 12px; background: radial-gradient(ellipse at center, #25344b, #131722 76%); }
+  .hero svg { width: 178px; height: 178px; }
+  h2 { margin: .24rem 0 0; font-size: 1.42rem; }
+  .description { flex: 1; margin: .5rem 0 1.2rem; font-size: .94rem; }
+  .samples { display: flex; align-items: center; gap: 16px; border-top: 1px solid #313a4b; padding-top: 14px; }
+  .samples span { color: #bbc2d1; font-size: .72rem; }
+  .sample { display: inline-flex; gap: 5px; align-items: center; }
+  footer { margin-top: 21px; font-size: .88rem; color: #bbc2d1; }
+</style>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="mint-gold" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff0a9"/>
+      <stop offset=".48" stop-color="#ffc96f"/>
+      <stop offset="1" stop-color="#bc672b"/>
+    </linearGradient>
+    <linearGradient id="cape-blue" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#86ebff"/>
+      <stop offset=".47" stop-color="#368df2"/>
+      <stop offset="1" stop-color="#2c35a1"/>
+    </linearGradient>
+    <linearGradient id="mail-white" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fffbed"/>
+      <stop offset="1" stop-color="#bfcfff"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b798ff"/>
+      <stop offset=".63" stop-color="#5953d8"/>
+      <stop offset="1" stop-color="#2f338e"/>
+    </linearGradient>
+    <g id="relief">
+      <path d="M26 43c0-14 13-22 24-16 6-10 20-12 29-4 9 8 11 20 6 31L69 69H39L26 43Z" fill="#9d542e" stroke="#49293a" stroke-width="4" />
+      <path d="M52 62c-5-18-27-20-33-3-7 19 5 33 19 32 9 0 15-6 17-13 2 8 8 13 18 12 14-1 24-15 18-32-6-16-28-14-36 4Z" fill="url(#mint-gold)" stroke="#623533" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M23 65c2-8 7-10 12-10m28 2c4-4 12-5 17-2" fill="none" stroke="#fff0ad" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="39" cy="42" r="14" fill="#fff3d0" stroke="#9d542e" stroke-width="2.7"/>
+      <circle cx="68" cy="40" r="14" fill="#fff3d0" stroke="#9d542e" stroke-width="2.7"/>
+      <circle cx="43" cy="43" r="7" fill="#1b1425"/>
+      <circle cx="65" cy="41" r="7" fill="#1b1425"/>
+      <circle cx="45" cy="40" r="2.3" fill="#fff"/>
+      <circle cx="67" cy="38" r="2.3" fill="#fff"/>
+      <path d="M24 28c8-7 16-6 25 3M58 30c7-9 16-12 24-8" stroke="#5b3231" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M25 25c8-5 15-4 21 2m13 0c7-7 14-9 21-7" stroke="#ffd682" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    </g>
+    <symbol id="cape-mail" viewBox="0 0 128 128">
+      <path d="M122 50c5 32-14 63-44 70C37 128 10 107 7 78 4 54 18 30 41 21c-9 10-10 23-4 33-2-19 8-38 32-47-5 9-5 17-3 26 11-8 24-10 36-9-1 15-7 27-16 37 15-2 27-8 36-11Z" fill="#121e4a" stroke="#080e23" stroke-width="3"/>
+      <path d="M121 45c2 34-16 62-47 70-34 9-62-7-66-35-3-22 10-45 32-55-7 11-7 21-4 28C38 30 47 16 67 8c-4 10-3 17 0 26C75 25 90 21 103 23c-4 16-9 28-20 39 15-2 29-8 38-17Z" fill="url(#cape-blue)" stroke="#17265b" stroke-width="2"/>
+      <path d="M15 78c4 26 37 38 63 26 21-9 31-24 38-47-15 20-31 31-51 34-21 2-38-2-50-13Z" fill="#2831a2"/>
+      <path d="M23 56c4-10 11-19 17-25m4 18c5-12 10-21 19-29" stroke="#bdfff7" stroke-width="3" stroke-linecap="round" fill="none" opacity=".72"/>
+      <use href="#relief" transform="translate(12 8) scale(.81)"/>
+      <path d="M52 79 91 70l10 29-39 10Z" fill="url(#mail-white)" stroke="#1c2458" stroke-width="3" stroke-linejoin="round"/>
+      <path d="m53 81 25 12 13-21m-29 36 10-17m27 8-16-11" fill="none" stroke="#5362a4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="storm-mint" viewBox="0 0 128 128">
+      <circle cx="64" cy="64" r="56" fill="#774022" stroke="#331d2d" stroke-width="4"/>
+      <circle cx="63" cy="60" r="54" fill="url(#mint-gold)" stroke="#764222" stroke-width="3"/>
+      <circle cx="63" cy="60" r="48" fill="#18253f" stroke="#ffeb9c" stroke-width="2.5"/>
+      <path d="M63 16c-15 0-29 8-37 19m71 51c-7 12-21 20-34 20" fill="none" stroke="#5477a9" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M13 41 39 49l-7 13 18 4-33 23 8-19-13-4 10-12-9-13Zm104 3-23 5 5 13-18 7 31 18-5-17 12-5-11-10 9-11Z" fill="url(#cape-blue)" stroke="#1c2a54" stroke-width="3" stroke-linejoin="round"/>
+      <use href="#relief" transform="translate(19 9) scale(.81)"/>
+      <rect x="47" y="82" width="34" height="22" rx="3" fill="#ffe9a7" stroke="#67403a" stroke-width="3"/>
+      <path d="m49 85 15 10 15-10" fill="none" stroke="#986033" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="63" cy="12" r="2" fill="#fff5c4"/>
+      <path d="M31 96c6 7 14 12 24 15" fill="none" stroke="#fff2b5" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="express-bolt" viewBox="0 0 128 128">
+      <path d="M32 14h72l-12 29h26l-20 52-29 22H15l14-31H9L32 14Z" fill="url(#violet)" stroke="#22204d" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M34 16h65L86 27H40L24 72h-9Z" fill="#cfb9ff" opacity=".65"/>
+      <path d="M98 93 71 117H17l6-13 49-4 34-27Z" fill="#302777"/>
+      <path d="M26 92 51 78l-8 15 27 2-36 8 3-8Z" fill="#baa7ff"/>
+      <use href="#relief" transform="translate(26 7) scale(.87)"/>
+      <g transform="translate(64 72) rotate(-8)">
+        <rect x="0" y="0" width="43" height="30" rx="5" fill="#fff3dc" stroke="#22204d" stroke-width="3.5"/>
+        <path d="m3 4 18 13L40 4" fill="none" stroke="#545193" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m10 1-4 14h8l-5 13 15-16h-8L22 1Z" fill="#ffcf72" stroke="#503459" stroke-width="1.6" stroke-linejoin="round"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="eyebrow">Desktop &amp; system tray · Concept round 01</div>
+  <h1>ThunderAss</h1>
+  <p>ASSCOIN’s gold relief as the courier: heavy brows, googly eyes, and twin cheeks.<br>The cape takes the place of the bird.</p>
+</header>
+<main>
+  <article>
+    <div class="hero"><svg viewBox="0 0 128 128" role="img" aria-label="ASSMAN holding an envelope inside a sweeping blue cape"><use href="#cape-mail"/></svg></div>
+    <p class="number">01 · Recommended</p>
+    <h2>Cape Mail</h2>
+    <p class="description">A cobalt cape sweeps around the gold face and a tilted envelope. The closest wink to Thunderbird.</p>
+    <div class="samples" aria-label="Dock and tray previews">
+      <div class="sample"><svg width="48" height="48" aria-hidden="true"><use href="#cape-mail"/></svg><span>48 px</span></div>
+      <div class="sample"><svg width="24" height="24" aria-hidden="true"><use href="#cape-mail"/></svg><span>24 px</span></div>
+      <div class="sample"><svg width="16" height="16" aria-hidden="true"><use href="#cape-mail"/></svg><span>16 px</span></div>
+    </div>
+  </article>
+  <article>
+    <div class="hero"><svg viewBox="0 0 128 128" role="img" aria-label="Gold ASSCOIN medallion with ASSMAN relief, mail and blue lightning"><use href="#storm-mint"/></svg></div>
+    <p class="number">02 · Coin-forward</p>
+    <h2>Storm Mint</h2>
+    <p class="description">A gold medallion with a midnight-blue field and lightning cape. The strongest match to the ASSCOIN asset.</p>
+    <div class="samples" aria-label="Dock and tray previews">
+      <div class="sample"><svg width="48" height="48" aria-hidden="true"><use href="#storm-mint"/></svg><span>48 px</span></div>
+      <div class="sample"><svg width="24" height="24" aria-hidden="true"><use href="#storm-mint"/></svg><span>24 px</span></div>
+      <div class="sample"><svg width="16" height="16" aria-hidden="true"><use href="#storm-mint"/></svg><span>16 px</span></div>
+    </div>
+  </article>
+  <article>
+    <div class="hero"><svg viewBox="0 0 128 128" role="img" aria-label="Gold ASSMAN relief on a purple bolt with an express-mail envelope"><use href="#express-bolt"/></svg></div>
+    <p class="number">03 · Most distinct</p>
+    <h2>Express Bolt</h2>
+    <p class="description">A slanted violet lightning badge. The relief stays gold, and the stamped envelope reads like express mail.</p>
+    <div class="samples" aria-label="Dock and tray previews">
+      <div class="sample"><svg width="48" height="48" aria-hidden="true"><use href="#express-bolt"/></svg><span>48 px</span></div>
+      <div class="sample"><svg width="24" height="24" aria-hidden="true"><use href="#express-bolt"/></svg><span>24 px</span></div>
+      <div class="sample"><svg width="16" height="16" aria-hidden="true"><use href="#express-bolt"/></svg><span>16 px</span></div>
+    </div>
+  </article>
+</main>
+<footer>Early vector studies, drawn from the approved ASSCOIN relief. The size samples are unretouched so you can see what survives in the tray.</footer>
+</html>

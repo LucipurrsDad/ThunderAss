@@ -1,6 +1,7 @@
-# thunderbird-ass
+# ThunderAss
 
 An independent Thunderbird source fork based on `THUNDERBIRD_161_0_RELEASE`.
+The source repository and Linux launcher command are `thunderbird-ass`.
 Its Linux change keeps Thunderbird checking mail when the last main mail window
 is closed: **×** hides it in the system tray. Click the tray icon or choose
 **Open** to bring it back. **Quit** still exits. If the tray is unavailable, the

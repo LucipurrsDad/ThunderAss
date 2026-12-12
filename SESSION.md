@@ -74,3 +74,8 @@ with Gecko's `.purgecaches` marker and backed up the previous UI as
 `omni.ja.before-3c30a0d`. The owner's running process was left open. Use tray
 **Quit** and relaunch to load the update; closing with **×** keeps the previous
 process alive.
+
+**Branding:** The KDE launcher now displays **ThunderAss**. The source stages
+the new app name, localized strings, and native tray labels for the next build.
+`branding/icon-studies.html` shows three ASSCOIN-relief concepts at desktop and
+tray sizes. The icon and packaged brand update are pending the owner's choice.
