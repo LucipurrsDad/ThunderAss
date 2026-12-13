@@ -6,9 +6,9 @@ version_schema: none
 release: ${THUNDERASS_RELEASE}
 section: mail
 priority: optional
-maintainer: ThunderAss maintainers <LucipurrsDad@users.noreply.github.com>
+maintainer: ThunderAss maintainers <356856693+TheAssFoundation@users.noreply.github.com>
 description: Thunderbird-based mail client with native Linux close-to-tray
-homepage: https://github.com/LucipurrsDad/ThunderAss
+homepage: https://github.com/TheAssFoundation/ThunderAss
 license: MPL-2.0
 contents:
   - src: ./root/usr/
