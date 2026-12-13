@@ -133,5 +133,15 @@ upstream community links. The rendered About dialog links ThunderAss to
 `dist-local/native-161.0-2/`. The frontend was repackaged on the existing
 unsigned branded build using `packaging/repack-161-frontend.py`. The upstream
 archive used by the new AUR `thunderass-bin` recipe is
-`dist-local/thunderass-161.0-2-linux-x86_64.tar.xz`. Next: publish the release
-assets and submit the AUR recipe.
+`dist-local/thunderass-161.0-2-linux-x86_64.tar.xz`. Published
+[v161.0-2](https://github.com/TheAssFoundation/ThunderAss/releases/tag/v161.0-2)
+and verified the asset digests against the local builds. Built the
+[thunderass-bin 161.0-2](https://aur.archlinux.org/packages/thunderass-bin)
+recipe with `makepkg` and pushed AUR commit `3e18658`. The packaged executable
+passed silent startup and restore on KDE Wayland, including minimization
+when no tray watcher was available. The native Debian and RPM payloads were
+inspected; installation on those distributions was not tested.
+
+**Next:** Try the login setting at the next normal desktop sign-in after
+installing the release. The owner’s current install and login entries were
+left alone.
