@@ -1583,3 +1583,8 @@ apply-changes-prompt-folder-children-message = Apply the current threading and s
 apply-current-view-error = Unable to apply current view settings
 
 apply-current-view-success = Current view settings applied successfully
+thunderass-start-with-system =
+    .label = Start ThunderAss in the tray when I sign in
+    .accesskey = T
+
+thunderass-autostart-error = ThunderAss could not update your desktop’s autostart entry.

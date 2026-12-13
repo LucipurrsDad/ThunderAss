@@ -569,30 +569,6 @@
                        data-l10n-id="appmenu-help-get-help"
                        key="key_openHelp"
                        oncommand="openSupportURL();"/>
-#if MOZ_UPDATE_CHANNEL == beta || defined(NIGHTLY_BUILD)
-        <toolbarbutton id="appmenu_openReleaseHelp"
-                       class="subviewbutton subviewbutton-iconic"
-                       data-l10n-id="appmenu-help-get-release-help"
-                       oncommand="openLinkText(event, 'releaseSupportURL');" />
-#endif
-        <toolbarbutton id="appmenu_keyboardShortcuts"
-                       class="subviewbutton subviewbutton-iconic"
-                       data-l10n-id="appmenu-help-shortcuts"
-                       oncommand="openLinkText(event, 'keyboardShortcutsURL');"/>
-        <toolbarseparator/>
-        <toolbarbutton id="appmenu_getInvolved"
-                       class="subviewbutton subviewbutton-iconic"
-                       data-l10n-id="appmenu-help-get-involved"
-                       oncommand="openLinkText(event, 'getInvolvedURL');"/>
-        <toolbarbutton id="appmenu_makeDonation"
-                       class="subviewbutton subviewbutton-iconic"
-                       data-l10n-id="appmenu-help-donation"
-                       oncommand="openLinkText(event, 'donateURL');"/>
-        <toolbarbutton id="appmenu_submitFeedback"
-                       class="subviewbutton subviewbutton-iconic"
-                       data-l10n-id="appmenu-help-share-feedback"
-                       oncommand="openLinkText(event, 'feedbackURL');"/>
-        <toolbarseparator/>
         <toolbarbutton id="appmenu_troubleshootMode"
                        class="subviewbutton subviewbutton-iconic"
                        data-l10n-id="appmenu-help-enter-troubleshoot-mode2"

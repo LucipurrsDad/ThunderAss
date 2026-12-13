@@ -118,3 +118,20 @@ launcher command to that build with the same test profile. A disposable
 launch from the installed path advertised **ThunderAss** in both tray title
 and tooltip with the Cape Mail icon. The owner's running instance was left
 open; tray Quit followed by a launch loads the new binary.
+
+**161.0-2 maintenance release:** Added the Linux login toggle in Settings →
+General → System Integration. It writes a per-user XDG Autostart entry for the
+current profile with `-silent`. KDE Wayland registered the ThunderAss tray item
+without mapping a window, and tray activation restored it. Disposable-profile
+checks covered enabling, disabling, persisted state, the default XDG path, and
+launching the generated desktop entry with a profile path containing spaces
+and a percent sign. Both Help menus now point to the fork for help and omit
+upstream community links. The rendered About dialog links ThunderAss to
+`https://github.com/TheAssFoundation/ThunderAss` and retains the license link.
+
+**Packages:** Built x86-64 Arch, Debian and RPM packages under
+`dist-local/native-161.0-2/`. The frontend was repackaged on the existing
+unsigned branded build using `packaging/repack-161-frontend.py`. The upstream
+archive used by the new AUR `thunderass-bin` recipe is
+`dist-local/thunderass-161.0-2-linux-x86_64.tar.xz`. Next: publish the release
+assets and submit the AUR recipe.

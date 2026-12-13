@@ -153,7 +153,7 @@ pref("app.update.langpack.enabled", true);
 pref("mail.update_settings.enabled", true);
 
 // Release notes URL
-pref("app.releaseNotesURL", "https://live.thunderbird.net/%APP%/releasenotes?locale=%LOCALE%&version=%VERSION%&channel=%CHANNEL%&os=%OS%&buildid=%APPBUILDID%");
+pref("app.releaseNotesURL", "https://github.com/TheAssFoundation/ThunderAss/releases");
 
 #ifdef XP_MACOSX
   // If set to true, Thunderbird will automatically restart if it is left
@@ -190,7 +190,8 @@ pref("mail.data_collection_settings.enabled", true);
 pref("app.support.baseURL", "https://support.thunderbird.net/%APP%/%VERSION%/%OS%/%LOCALE%/");
 
 // Base url for web-based feedback pages.
-pref("app.feedback.baseURL", "https://connect.mozilla.org/");
+pref("app.feedback.baseURL", "https://github.com/TheAssFoundation/ThunderAss");
+pref("mail.thunderass.projectURL", "https://github.com/TheAssFoundation/ThunderAss");
 
 // Allows using Thunderbird without a configured email account, blocking the
 // account setup prompt at startup.

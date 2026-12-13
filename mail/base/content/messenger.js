@@ -165,6 +165,18 @@ var gMailInit = {
   },
 
   async _startInBackground(firstWindow) {
+    if (
+      AppConstants.platform == "linux" &&
+      ChromeUtils.importESModule(
+        "resource:///modules/MessengerContentHandler.sys.mjs"
+      ).startInLinuxTray
+    ) {
+      if (firstWindow || (await _restoredWindowStatePromise) != null) {
+        this._startHiddenInLinuxTray();
+      }
+      return;
+    }
+
     if (!this._startInBackgroundEnabled()) {
       return;
     }
@@ -201,24 +213,58 @@ var gMailInit = {
     }
   },
 
+  _getLinuxTray() {
+    try {
+      return Cc["@mozilla.org/messenger/osintegration;1"].getService(
+        Ci.nsIMessengerLinuxTrayControl
+      );
+    } catch {
+      return null;
+    }
+  },
+
+  _startHiddenInLinuxTray() {
+    const tray = this._getLinuxTray();
+    if (
+      !tray ||
+      !Services.prefs.getBoolPref("mail.biff.show_tray_icon_always", true)
+    ) {
+      window.addEventListener("MozAfterPaint", () => window.minimize(), {
+        once: true,
+      });
+      return;
+    }
+
+    // Clear Gecko's pending show before initial layout. The tray service
+    // registers asynchronously, so allow it time to reach the desktop.
+    this._hideLinuxTrayWindow();
+    const deadline = Date.now() + 5000;
+    const waitForTray = () => {
+      if (!this._linuxTrayWindow || tray.trayAvailable) {
+        return;
+      }
+      if (Date.now() < deadline) {
+        window.setTimeout(waitForTray, 100);
+        return;
+      }
+      this.restoreFromLinuxTray();
+      window.minimize();
+    };
+    waitForTray();
+  },
+
   _putInLinuxTray() {
     if (window.closed || this._linuxTrayWindow) {
       return;
     }
-
-    let tray;
-    try {
-      tray = Cc["@mozilla.org/messenger/osintegration;1"].getService(
-        Ci.nsIMessengerLinuxTrayControl
-      );
-    } catch {
-      // Linux builds without tray integration still support minimization.
-    }
-    if (!tray?.trayAvailable) {
+    if (!this._getLinuxTray()?.trayAvailable) {
       window.minimize();
       return;
     }
+    this._hideLinuxTrayWindow();
+  },
 
+  _hideLinuxTrayWindow() {
     this._linuxTrayWindow = window.docShell.treeOwner.QueryInterface(
       Ci.nsIBaseWindow
     );
@@ -545,7 +591,7 @@ var gMailInit = {
     );
 
     // Run the system integration checks if this is not a first run scenario.
-    if (!isFirstRun()) {
+    if (!isFirstRun() && !this._linuxTrayWindow) {
       window.requestIdleCallback(() => showSystemIntegrationDialog());
     }
   },

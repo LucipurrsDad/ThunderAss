@@ -241,6 +241,9 @@ var gGeneralPane = {
     if (AppConstants.platform == "win") {
       this.updateCloseToTray();
     }
+    if (AppConstants.platform == "linux") {
+      this.initLinuxAutostart().catch(console.error);
+    }
 
     this.updateStartPage();
     this.updatePlaySound(
@@ -521,6 +524,81 @@ var gGeneralPane = {
     if (!Services.policies.isAllowed("about:config")) {
       document.getElementById("configEditor").disabled = true;
     }
+  },
+
+  async initLinuxAutostart() {
+    const checkbox = document.getElementById("thunderassStartWithSystem");
+    if (!checkbox) {
+      return;
+    }
+    const xdgConfig = Services.env.get("XDG_CONFIG_HOME");
+    const config = xdgConfig.startsWith("/")
+      ? xdgConfig
+      : PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, ".config");
+    const directory = PathUtils.join(config, "autostart");
+    const path = PathUtils.join(directory, "thunderass-start-in-tray.desktop");
+    const marker = "X-ThunderAss-Autostart=true";
+    const readEntry = async () => {
+      try {
+        const lines = (await IOUtils.readUTF8(path)).split(/\r?\n/);
+        if (!lines.includes(marker)) {
+          throw new Error(`ThunderAss does not own ${path}`);
+        }
+        return (
+          !lines.includes("Hidden=true") &&
+          !lines.includes("X-GNOME-Autostart-enabled=false")
+        );
+      } catch (error) {
+        if (error.name != "NotFoundError") {
+          throw error;
+        }
+        return false;
+      }
+    };
+    const quoteExec = value => {
+      if (/[\x00-\x1f\x7f]/.test(value)) {
+        throw new Error("A desktop launcher path contains a control character");
+      }
+      // Exec has its own quoting rules on top of desktop entry escaping.
+      return `"${value
+        .replaceAll("\\", "\\\\\\\\")
+        .replace(/["`$]/g, char => `\\\\${char}`)
+        .replaceAll("%", "%%")}"`;
+    };
+
+    let enabled = await readEntry();
+    checkbox.checked = enabled;
+    checkbox.disabled = false;
+    checkbox.addEventListener("command", async () => {
+      const requested = checkbox.checked;
+      checkbox.disabled = true;
+      try {
+        await readEntry();
+        if (requested) {
+          const executable = Services.dirsvc.get("XREExeF", Ci.nsIFile).path;
+          const profile = Services.dirsvc.get("ProfD", Ci.nsIFile).path;
+          await IOUtils.makeDirectory(directory, { createAncestors: true });
+          await IOUtils.writeUTF8(
+            path,
+            `[Desktop Entry]\nType=Application\nName=ThunderAss\nIcon=thunderass\n` +
+              `${marker}\nExec=${quoteExec(executable)} -profile ${quoteExec(profile)} -silent\n`,
+            { tmpPath: `${path}.${Services.uuid.generateUUID()}.tmp` }
+          );
+        } else {
+          await IOUtils.remove(path, { ignoreAbsent: true });
+        }
+        enabled = requested;
+      } catch (error) {
+        console.error(error);
+        checkbox.checked = enabled;
+        const message = await document.l10n.formatValue(
+          "thunderass-autostart-error"
+        );
+        Services.prompt.alert(window, "ThunderAss", message);
+      } finally {
+        checkbox.disabled = false;
+      }
+    });
   },
 
   /**

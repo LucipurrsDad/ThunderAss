@@ -16,10 +16,10 @@ pref("mailnews.start_page.override_url", "");
 // There's no Thunderbird Daily specific page or release notes
 // URL user can browse to manually if for some reason all update installation
 // attempts fail.
-pref("app.update.url.manual", "https://www.thunderbird.net/");
+pref("app.update.url.manual", "https://github.com/TheAssFoundation/ThunderAss/releases");
 // A default value for the "More information about this update" link
 // supplied in the "An update is available" page of the update wizard.
-pref("app.update.url.details", "https://www.thunderbird.net/");
+pref("app.update.url.details", "https://github.com/TheAssFoundation/ThunderAss/releases");
 
 // Interval: Time between checks for a new version (in seconds)
 // nightly=1 hour, official=24 hours
@@ -37,7 +37,7 @@ pref("app.update.checkInstallTime.days", 2);
 // button. default=immediately
 pref("app.update.badgeWaitTime", 0);
 
-pref("app.vendorURL", "https://www.thunderbird.net/%LOCALE%/");
+pref("app.vendorURL", "https://github.com/TheAssFoundation/ThunderAss");
 
 // In-app notification server endpoint
 pref(

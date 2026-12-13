@@ -10,10 +10,14 @@ thunderbird-ass/
 ├── FILETREE.md                                Map of fork changes
 ├── branding/icon-studies.html                  Three ThunderAss concepts at app and tray sizes
 ├── packaging/
+│   ├── aur/
+│   │   ├── .SRCINFO                           Arch User Repository package metadata
+│   │   └── PKGBUILD                           AUR recipe for the prebuilt ThunderAss release
 │   ├── build-packages.sh                      Produces Arch, Debian, and RPM packages from one build
 │   ├── install.sh                             Dispatches local packages to native package managers
 │   ├── nfpm.yaml                              Package contents and distribution dependencies
 │   ├── policies.json                          Leaves upgrades to the package manager
+│   ├── repack-161-frontend.py                  Builds the patched frontend on the unsigned 161.0-1 release
 │   ├── thunderass                             Launches with a separate ThunderAss profile
 │   └── thunderass.desktop                     KDE and other desktop launchers
 ├── dist-local/                                Locally built packages (not tracked)

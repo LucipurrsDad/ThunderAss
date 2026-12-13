@@ -9,8 +9,10 @@ An independently maintained Linux mail client based on Thunderbird 161.0.
   **Quit** exits. Without an available tray, **×** minimizes to the taskbar.
 - **Notification clicks:** Opening a new-mail notification restores the hidden
   window and selects the message.
-- **Background launch:** Use `thunderass --background`. First-time account
-  setup still opens normally.
+- **Start with the system:** In **Settings → General → System Integration**,
+  enable **Start ThunderAss in the tray when I sign in**. This creates a
+  per-user XDG Autostart entry. Run `thunderass -silent` to start in the tray
+  on demand.
 - **Wayland restore:** Normal windows refresh their geometry after a tray
   restore to keep click targets aligned.
 - **Cape Mail branding:** App and tray icons drawn from the ASSMAN relief in
@@ -20,7 +22,7 @@ An independently maintained Linux mail client based on Thunderbird 161.0.
 
 | Distribution | Package | Installer |
 | --- | --- | --- |
-| Arch and CachyOS | `.pkg.tar.zst` | `pacman -U` |
+| Arch and CachyOS | [`thunderass-bin` (AUR)](https://aur.archlinux.org/packages/thunderass-bin) or `.pkg.tar.zst` | AUR helper or `pacman -U` |
 | Debian and Ubuntu | `.deb` | `apt-get install` |
 | Fedora and compatible RPM systems | `.rpm` | DNF, or RPM if DNF is unavailable |
 | Fedora Atomic | `.rpm` | `rpm-ostree install`, active after the next boot |
@@ -47,3 +49,6 @@ in `comm/`, and use `ac_add_options --enable-project=comm/mail` in `mozconfig`.
 Run `./mach build` and `./mach package`. Use
 `./packaging/build-packages.sh THUNDERASS.tar.xz RELEASE_NUMBER NEW_OUTPUT_DIRECTORY`
 with [nFPM](https://nfpm.goreleaser.com/) to make all three native packages.
+For the 161.0-2 frontend release, `packaging/repack-161-frontend.py` also
+builds the updated application archive from the unsigned ThunderAss 161.0-1
+build, whose checksum is pinned in the script.

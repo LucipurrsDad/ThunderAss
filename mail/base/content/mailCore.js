@@ -685,10 +685,10 @@ function openAboutDialog() {
 }
 
 /**
- * Opens the support page based on the app.support.baseURL pref.
+ * Opens the ThunderAss project page.
  */
 function openSupportURL() {
-  openFormattedURL("app.support.baseURL");
+  openFormattedURL("mail.thunderass.projectURL");
 }
 
 /**

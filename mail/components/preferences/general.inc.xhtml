@@ -100,6 +100,13 @@
                     check-default-email-app-label.label"/>
         </hbox>
       </hbox>
+#ifdef MOZ_WIDGET_GTK
+      <hbox align="start">
+        <checkbox id="thunderassStartWithSystem"
+                  data-l10n-id="thunderass-start-with-system"
+                  disabled="true"/>
+      </hbox>
+#endif
 #ifdef XP_WIN
       <hbox align="start">
         <checkbox data-l10n-id="close-to-tray-label"

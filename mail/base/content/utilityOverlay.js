@@ -90,34 +90,6 @@ function togglePaneSplitter(splitterId) {
   }
 }
 
-function openLinkText(event, what) {
-  switch (what) {
-    case "getInvolvedURL":
-      openUILink("https://www.thunderbird.net/participate/", event);
-      break;
-    case "keyboardShortcutsURL":
-      openUILink("https://support.mozilla.org/kb/keyboard-shortcuts/", event);
-      break;
-    case "donateURL":
-      openUILink(
-        "https://www.thunderbird.net/donate/?utm_source=thunderbird-client&utm_medium=referral&utm_content=help-menu",
-        event
-      );
-      break;
-    case "feedbackURL":
-      openUILink("https://connect.mozilla.org/", event);
-      break;
-    case "releaseSupportURL":
-      if (AppConstants.NIGHTLY_BUILD) {
-        openUILink("https://support.mozilla.org/kb/thunderbird-daily", event);
-        break;
-      }
-
-      openUILink("https://support.mozilla.org/kb/thunderbird-beta", event);
-      break;
-  }
-}
-
 /**
  * Open the specified tab type (possibly in a new window)
  *
@@ -352,21 +324,5 @@ function buildHelpMenu() {
   if (appmenu_troubleshootModeItem) {
     appmenu_troubleshootModeItem.disabled =
       !Services.policies.isAllowed("safeMode");
-  }
-
-  const communityHidden = !Services.prefs.getBoolPref(
-    "mail.community_features.enabled"
-  );
-
-  for (const id of [
-    "getInvolved",
-    "donationsPage",
-    "feedbackPage",
-    "functionsSeparator",
-  ]) {
-    const item = document.getElementById(id);
-    if (item) {
-      item.hidden = communityHidden;
-    }
   }
 }

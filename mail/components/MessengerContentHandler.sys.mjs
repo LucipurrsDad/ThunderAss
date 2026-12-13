@@ -5,6 +5,8 @@
 import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
 import { MailServices } from "resource:///modules/MailServices.sys.mjs";
 
+export let startInLinuxTray = false;
+
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   openLinkExternally: "resource:///modules/LinkHelper.sys.mjs",
@@ -374,7 +376,14 @@ export class MessengerContentHandler {
     }
 
     if (cmdLine.handleFlag("silent", false)) {
-      cmdLine.preventDefault = true;
+      if (
+        AppConstants.platform == "linux" &&
+        cmdLine.state == Ci.nsICommandLine.STATE_INITIAL_LAUNCH
+      ) {
+        startInLinuxTray = true;
+      } else {
+        cmdLine.preventDefault = true;
+      }
     }
 
     // -MapiStartup
@@ -504,6 +513,7 @@ export class MessengerContentHandler {
     if (!uri && cmdLine.state != Ci.nsICommandLine.STATE_INITIAL_LAUNCH) {
       try {
         for (const window of Services.wm.getEnumerator("mail:3pane")) {
+          window.gMailInit.restoreFromLinuxTray();
           window.focus();
           return;
         }
@@ -863,6 +873,9 @@ export class MessengerContentHandler {
 
   /** @see {nsICommandLineHandle} */
   helpInfo =
+    (AppConstants.platform == "linux"
+      ? "  -silent            Start ThunderAss in the system tray.\n"
+      : "") +
     "  -mail              Go to the mail tab.\n" +
     "  -addressbook       Go to the address book tab.\n" +
     "  -calendar          Go to the calendar tab.\n" +
