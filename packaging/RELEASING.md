@@ -2,7 +2,7 @@
 
 The AUR package `thunderass-bin` downloads the prebuilt archive from the GitHub
 release and checks its detached signature against `validpgpkeys` in
-`packaging/aur/PKGBUILD`. A missing or wrong signature stops the build.
+`aur/PKGBUILD`. A missing or wrong signature stops the build.
 
 The release key belongs to the maintainer. Agents and scripts never create,
 read, copy or use the private key or its passphrase; they only use the public
@@ -32,7 +32,7 @@ entry, policies, icons) keep their sha256 checksums.
 ## Checks before publishing to the AUR
 
 ```sh
-cd packaging/aur
+cd aur
 gpg --import ../../KEYS.asc
 makepkg --verifysource -f                              # must pass
 GNUPGHOME="$(mktemp -d)" makepkg --verifysource -f     # must FAIL: key not known
