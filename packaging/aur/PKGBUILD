@@ -13,18 +13,24 @@ conflicts=('thunderass')
 options=('!strip' '!debug')
 _tag="v${pkgver}-${pkgrel}"
 _raw="https://raw.githubusercontent.com/TheAssFoundation/ThunderAss/$_tag"
-source=("$url/releases/download/$_tag/thunderass-${pkgver}-${pkgrel}-linux-x86_64.tar.xz"
+_bin="thunderass-${pkgver}-${pkgrel}-linux-x86_64.tar.xz"
+# The prebuilt application and its detached signature. makepkg checks the .asc against validpgpkeys and
+# refuses to build otherwise; the files from the tag below are pinned by checksum.
+source=("$url/releases/download/$_tag/$_bin"
+        "$url/releases/download/$_tag/$_bin.asc"
         "$_raw/packaging/thunderass"
         "$_raw/packaging/thunderass.desktop"
         "$_raw/packaging/policies.json"
         "thunderass.svg::$_raw/mail/branding/nightly/content/about-logo.svg"
         "thunderass-symbolic.svg::$_raw/mail/branding/nightly/TB-symbolic.svg")
 sha256sums=('0c5c3a02c5baa78a24ff5f418e333fcb721dfca4a5a193c085af1c73964b7e15'
+            'SKIP'
             'f96c59c7b5402caae51823e3d5021b162aec859889064cad42ed2c172d5d825a'
             '52d67c45d56e48f1685e13b69140853356866be5ab6aa3d3a8e18948bae81d31'
             'e977c3d690224dd727d8761d2c0a66ba41bfd02ae0fd7850c4545d06b5a8e63c'
             'b51cb9c12ab1e6a7aceab54115aeda534e5556231f7a9640a63505e7e3991b63'
             '3af2ab2a5fb2b79239109023cf1179b935d1cbd9568a82614b5f297504d6cf57')
+validpgpkeys=('<FULL_FINGERPRINT>') # TheAssFoundation release key, see KEYS.asc
 
 package() {
     install -d "$pkgdir/usr/lib"

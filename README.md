@@ -31,6 +31,23 @@ Run `./packaging/install.sh [--dry-run] PATH_TO_PACKAGE`. The native package
 installs `thunderass` and uses a separate profile at
 `~/.config/thunderass/default`. Fedora Atomic installs stage without rebooting.
 
+### Verifying releases
+
+From the first signed release on, the release archive
+`thunderass-<version>-linux-x86_64.tar.xz` has a detached signature (`.asc`)
+made with the TheAssFoundation release key, fingerprint
+`<FULL_FINGERPRINT>`. The public key is [`KEYS.asc`](KEYS.asc), also at
+`https://github.com/TheAssFoundation.gpg` and on `keys.openpgp.org`. Compare
+the fingerprint from two of those places, then:
+
+```sh
+gpg --import KEYS.asc
+gpg --verify thunderass-161.0-2-linux-x86_64.tar.xz.asc thunderass-161.0-2-linux-x86_64.tar.xz
+```
+
+The AUR package `thunderass-bin` checks this signature when it builds. Release
+tags are signed too (`git verify-tag v161.0-2`).
+
 ## Source and credits
 
 - **Mail client:** [Thunderbird contributors and MZLA Technologies](https://github.com/thunderbird/thunderbird-desktop/tree/THUNDERBIRD_161_0_RELEASE).
